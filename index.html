@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TwinRidge — VR Game Studio</title>
+<meta name="description" content="TwinRidge is an independent VR game studio crafting immersive virtual reality experiences for Meta Quest.">
+<style>
+  :root {
+    --paper: #fbfcfc;
+    --ink: #14202b;
+    --ink-soft: #3d4f5c;
+    --muted: #6b7a85;
+    --river-deep: #143f49;
+    --river: #2f7d8a;
+    --river-mist: #6fb3bd;
+    --line: #dfe6ea;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+  .stage {
+    flex: 1;
+    position: relative;
+    background:
+      radial-gradient(120% 90% at 25% 0%, rgba(111,179,189,0.30), transparent 60%),
+      linear-gradient(170deg, var(--river-deep) 0%, var(--river) 75%, #2a6f7b 100%);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .stage::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 70px;
+    background: var(--paper);
+    clip-path: polygon(0 100%, 100% 100%, 100% 42%, 75% 60%, 50% 44%, 25% 62%, 0 46%);
+  }
+  .inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 90px 28px 130px;
+    position: relative;
+    z-index: 2;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 34px;
+  }
+  .mark {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.45);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+  }
+  .brand-name { font-weight: 700; font-size: 20px; letter-spacing: 0.02em; }
+  .eyebrow {
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--river-mist);
+    font-weight: 600;
+    margin: 0 0 18px;
+  }
+  h1 {
+    font-size: 46px;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    margin: 0 0 20px;
+    max-width: 15ch;
+  }
+  .sub {
+    font-size: 19px;
+    color: rgba(255,255,255,0.9);
+    margin: 0;
+    max-width: 44ch;
+  }
+  footer {
+    background: var(--paper);
+  }
+  .footer-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 6px 28px 44px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .footer-inner a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+  .footer-inner a:hover { color: var(--river); }
+  @media (max-width: 600px) {
+    h1 { font-size: 34px; }
+    .inner { padding: 60px 24px 110px; }
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="inner">
+      <div class="brand">
+        <span class="mark">&#9650;</span>
+        <span class="brand-name">TwinRidge</span>
+      </div>
+      <p class="eyebrow">Independent VR Game Studio</p>
+      <h1>Immersive worlds, built for virtual reality.</h1>
+      <p class="sub">A small studio crafting hands-on VR experiences for Meta Quest. New work on the way.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <span>&copy; 2026 TwinRidge. All rights reserved.</span>
+      <span><a href="privacy-policy.html">Privacy Policy</a></span>
+    </div>
+  </footer>
+</body>
+</html>
