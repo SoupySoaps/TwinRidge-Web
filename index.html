@@ -1,140 +1,188 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TwinRidge — VR Game Studio</title>
-<meta name="description" content="TwinRidge is an independent VR game studio crafting immersive virtual reality experiences for Meta Quest.">
-<style>
-  :root {
-    --paper: #fbfcfc;
-    --ink: #14202b;
-    --ink-soft: #3d4f5c;
-    --muted: #6b7a85;
-    --river-deep: #143f49;
-    --river: #2f7d8a;
-    --river-mist: #6fb3bd;
-    --line: #dfe6ea;
-  }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    display: flex;
-    flex-direction: column;
-    min-height: 100%;
-  }
-  .stage {
-    flex: 1;
-    position: relative;
-    background:
-      radial-gradient(120% 90% at 25% 0%, rgba(111,179,189,0.30), transparent 60%),
-      linear-gradient(170deg, var(--river-deep) 0%, var(--river) 75%, #2a6f7b 100%);
-    color: #fff;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-  }
-  .stage::after {
-    content: "";
-    position: absolute;
-    left: 0; right: 0; bottom: -1px;
-    height: 70px;
-    background: var(--paper);
-    clip-path: polygon(0 100%, 100% 100%, 100% 42%, 75% 60%, 50% 44%, 25% 62%, 0 46%);
-  }
-  .inner {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 90px 28px 130px;
-    position: relative;
-    z-index: 2;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 34px;
-  }
-  .mark {
-    width: 34px; height: 34px;
-    border-radius: 8px;
-    background: rgba(255,255,255,0.14);
-    border: 1px solid rgba(255,255,255,0.45);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 15px;
-  }
-  .brand-name { font-weight: 700; font-size: 20px; letter-spacing: 0.02em; }
-  .eyebrow {
-    font-size: 13px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--river-mist);
-    font-weight: 600;
-    margin: 0 0 18px;
-  }
-  h1 {
-    font-size: 46px;
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    font-weight: 700;
-    margin: 0 0 20px;
-    max-width: 15ch;
-  }
-  .sub {
-    font-size: 19px;
-    color: rgba(255,255,255,0.9);
-    margin: 0;
-    max-width: 44ch;
-  }
-  footer {
-    background: var(--paper);
-  }
-  .footer-inner {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 6px 28px 44px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    justify-content: space-between;
-    align-items: center;
-    color: var(--muted);
-    font-size: 14px;
-  }
-  .footer-inner a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
-  .footer-inner a:hover { color: var(--river); }
-  @media (max-width: 600px) {
-    h1 { font-size: 34px; }
-    .inner { padding: 60px 24px 110px; }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TwinRidge — Creative Studio</title>
+  <meta name="description" content="TwinRidge is an independent creative studio specializing in photography, videography, and game design.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .hero {
+      position: relative;
+      min-height: 85vh;
+      background:
+        radial-gradient(120% 90% at 25% 0%, rgba(111,179,189,0.30), transparent 60%),
+        linear-gradient(170deg, var(--river-deep) 0%, var(--river) 75%, #2a6f7b 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      height: 60px;
+      background: var(--paper);
+      clip-path: polygon(0 100%, 100% 100%, 100% 40%, 50% 0%, 0 40%);
+    }
+    .hero-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 100px 28px 140px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero .eyebrow {
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--river-mist);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: 48px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      margin-bottom: 20px;
+      max-width: 16ch;
+    }
+    .hero .sub {
+      font-size: 19px;
+      color: rgba(255,255,255,0.88);
+      max-width: 46ch;
+      margin-bottom: 32px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-actions .btn-primary { background: #fff; color: var(--river-deep); }
+    .hero-actions .btn-primary:hover { background: var(--river-glow); }
+    .hero-actions .btn-ghost {
+      color: rgba(255,255,255,0.9);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      padding: 10px 22px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: background 0.2s;
+    }
+    .hero-actions .btn-ghost:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+    /* What We Do */
+    .services {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+    .services h2 {
+      font-size: 28px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 40px;
+      color: var(--ink);
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      text-align: center;
+      padding: 36px 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card-bg);
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .service-card:hover {
+      box-shadow: 0 8px 30px var(--shadow);
+      transform: translateY(-3px);
+    }
+    .service-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+    .service-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .service-card p {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+    }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 34px; }
+      .hero-inner { padding: 70px 24px 110px; }
+    }
+  </style>
 </head>
 <body>
-  <div class="stage">
-    <div class="inner">
-      <div class="brand">
-        <span class="mark">&#9650;</span>
-        <span class="brand-name">TwinRidge</span>
-      </div>
-      <p class="eyebrow">Independent VR Game Studio</p>
-      <h1>Immersive worlds, built for virtual reality.</h1>
-      <p class="sub">A small studio crafting hands-on VR experiences for Meta Quest. New work on the way.</p>
-    </div>
-  </div>
 
-  <footer>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <span class="nav-mark">&#9650;</span>
+        TwinRidge
+      </a>
+      <button class="nav-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="photos.html">Photos</a></li>
+        <li><a href="videos.html">Videos</a></li>
+        <li><a href="gamedesign.html">Game Design</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Creative Studio</p>
+      <h1>Stories told through every medium.</h1>
+      <p class="sub">Photography, videography, and interactive experiences — crafted with care by a small, independent team.</p>
+      <div class="hero-actions">
+        <a href="gamedesign.html" class="btn btn-primary">Our Projects</a>
+        <a href="contact.html" class="btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="services">
+    <h2>What We Do</h2>
+    <div class="services-grid">
+      <a href="photos.html" class="service-card" style="text-decoration:none;color:inherit;">
+        <div class="service-icon">📷</div>
+        <h3>Photography</h3>
+        <p>Capturing moments across landscapes, events, and creative shoots. Browse our albums.</p>
+        <span class="btn btn-outline" style="font-size:13px;padding:7px 16px;">View Photos</span>
+      </a>
+      <a href="videos.html" class="service-card" style="text-decoration:none;color:inherit;">
+        <div class="service-icon">🎬</div>
+        <h3>Videography</h3>
+        <p>From short films to project trailers — visual stories brought to life.</p>
+        <span class="btn btn-outline" style="font-size:13px;padding:7px 16px;">Watch Videos</span>
+      </a>
+      <a href="gamedesign.html" class="service-card" style="text-decoration:none;color:inherit;">
+        <div class="service-icon">🎮</div>
+        <h3>Game Design</h3>
+        <p>Building immersive worlds — from VR adrenaline to cozy town-building.</p>
+        <span class="btn btn-outline" style="font-size:13px;padding:7px 16px;">See Games</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
     <div class="footer-inner">
       <span>&copy; 2026 TwinRidge. All rights reserved.</span>
-      <span><a href="privacy-policy.html">Privacy Policy</a></span>
+      <span><a href="contact.html">Contact Us</a></span>
     </div>
   </footer>
+
+  <script src="js/main.js"></script>
 </body>
 </html>

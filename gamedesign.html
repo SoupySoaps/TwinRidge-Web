@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Design — TwinRidge</title>
+  <meta name="description" content="Game projects from TwinRidge Creative Studio — VR experiences and cozy worlds.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .project {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 40px;
+      transition: box-shadow 0.25s;
+    }
+    .project:hover { box-shadow: 0 8px 30px var(--shadow); }
+    .project-img {
+      min-height: 320px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .project-img .status-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 5px 12px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .badge-active { background: var(--river); color: #fff; }
+    .badge-dev { background: #e8a73b; color: #fff; }
+    .project-details {
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .project-details h2 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .project-details .genre {
+      font-size: 13px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .project-details p {
+      font-size: 15px;
+      color: var(--ink-soft);
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+    .project-details ul {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+    .project-details ul li {
+      font-size: 14px;
+      color: var(--ink-soft);
+      padding: 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .project-details ul li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--river-mist);
+      flex-shrink: 0;
+    }
+    .project:nth-child(even) { direction: rtl; }
+    .project:nth-child(even) > * { direction: ltr; }
+
+    @media (max-width: 700px) {
+      .project, .project:nth-child(even) {
+        grid-template-columns: 1fr;
+        direction: ltr;
+      }
+      .project-img { min-height: 220px; }
+      .project-details { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <span class="nav-mark">&#9650;</span>
+        TwinRidge
+      </a>
+      <button class="nav-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="photos.html">Photos</a></li>
+        <li><a href="videos.html">Videos</a></li>
+        <li><a href="gamedesign.html" class="active">Game Design</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <h1>Game Design</h1>
+    <p>Interactive worlds — from high-adrenaline VR to laid-back town-building.</p>
+  </section>
+
+  <main class="content">
+
+    <!-- Project 1: Extreme Kayak VR -->
+    <div class="project">
+      <div class="project-img" style="background: linear-gradient(135deg, #0b3d4a 0%, #1a7a8a 60%, #3db5c4 100%);">
+        <span class="status-badge badge-active">In Development</span>
+      </div>
+      <div class="project-details">
+        <p class="genre">VR &middot; Action &middot; Sports</p>
+        <h2>Extreme Kayak VR</h2>
+        <p>Paddle through roaring rapids, navigate treacherous canyons, and survive the wildest waterways on the planet — all from the comfort of your headset. Built for an immersive, physical VR experience.</p>
+        <ul>
+          <li>Realistic paddle-based VR controls</li>
+          <li>Multiple environments and difficulty levels</li>
+          <li>Built for Meta Quest</li>
+        </ul>
+        <div>
+          <a href="#" class="btn btn-primary">Coming Soon</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2: Cozy Innkeeping / Town Builder -->
+    <div class="project">
+      <div class="project-img" style="background: linear-gradient(135deg, #5c3d1e 0%, #a0724c 50%, #d4a574 100%);">
+        <span class="status-badge badge-dev">Early Development</span>
+      </div>
+      <div class="project-details">
+        <p class="genre">Simulation &middot; Town Builder &middot; Cozy</p>
+        <h2>Untitled Inn &amp; Town Builder</h2>
+        <p>Run your own countryside inn, welcome travelers, cook hearty meals, and watch your small settlement grow into a thriving town. A relaxing, story-driven experience focused on community and creativity.</p>
+        <ul>
+          <li>Innkeeping — manage rooms, cook recipes, serve guests</li>
+          <li>Town building — expand, decorate, attract new residents</li>
+          <li>Seasonal events and storylines</li>
+          <li>Non-VR — PC (platforms TBD)</li>
+        </ul>
+        <div>
+          <a href="#" class="btn btn-outline">More Details Soon</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 TwinRidge. All rights reserved.</span>
+      <span><a href="contact.html">Contact Us</a></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

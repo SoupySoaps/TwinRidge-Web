@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photos — TwinRidge</title>
+  <meta name="description" content="Browse photo albums from TwinRidge Creative Studio.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0,0,0,0.88);
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 8px;
+      box-shadow: 0 12px 50px rgba(0,0,0,0.5);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-size: 28px;
+      color: #fff;
+      background: none;
+      border: none;
+      cursor: pointer;
+      opacity: 0.7;
+    }
+    .lightbox-close:hover { opacity: 1; }
+
+    .album-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--river);
+      margin-top: 8px;
+    }
+    .album-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <span class="nav-mark">&#9650;</span>
+        TwinRidge
+      </a>
+      <button class="nav-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="photos.html" class="active">Photos</a></li>
+        <li><a href="videos.html">Videos</a></li>
+        <li><a href="gamedesign.html">Game Design</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <h1>Photos</h1>
+    <p>A random selection from our albums. Hit shuffle for a fresh set.</p>
+  </section>
+
+  <main class="content">
+    <button class="shuffle-btn" onclick="shuffleAll()">
+      &#8635; Shuffle Photos
+    </button>
+
+    <div id="albums"></div>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" aria-label="Close">&times;</button>
+    <img id="lightbox-img" src="" alt="Full size photo">
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 TwinRidge. All rights reserved.</span>
+      <span><a href="contact.html">Contact Us</a></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    /*
+     * ALBUM DATA
+     * To add real albums, edit the objects below:
+     *   - title: Album name
+     *   - link: URL to the full album (Google Photos, Flickr, etc.)
+     *   - photos: Array of image URLs
+     *   - showCount: How many random photos to display (default 6)
+     *
+     * The page will pick `showCount` photos at random from each album.
+     */
+    const albums = [
+      {
+        title: "Landscapes",
+        link: "#",
+        photos: [
+          "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80",
+          "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&q=80",
+          "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80",
+          "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&q=80",
+          "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=600&q=80",
+          "https://images.unsplash.com/photo-1500534314263-17807a1cd2df?w=600&q=80",
+          "https://images.unsplash.com/photo-1490682143684-14369e18dce8?w=600&q=80",
+          "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=600&q=80",
+          "https://images.unsplash.com/photo-1505144808419-1957a94ca61e?w=600&q=80",
+          "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&q=80"
+        ],
+        showCount: 6
+      },
+      {
+        title: "Behind the Scenes",
+        link: "#",
+        photos: [
+          "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=600&q=80",
+          "https://images.unsplash.com/photo-1524673450801-b5aa9b621b76?w=600&q=80",
+          "https://images.unsplash.com/photo-1533709752211-118fcaf03312?w=600&q=80",
+          "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=600&q=80",
+          "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=600&q=80",
+          "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=600&q=80",
+          "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&q=80",
+          "https://images.unsplash.com/photo-1554941068-a252680d25d9?w=600&q=80"
+        ],
+        showCount: 6
+      },
+      {
+        title: "Events",
+        link: "#",
+        photos: [
+          "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=600&q=80",
+          "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=80",
+          "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=600&q=80",
+          "https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=600&q=80",
+          "https://images.unsplash.com/photo-1506157786151-b8491531f063?w=600&q=80",
+          "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=600&q=80",
+          "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600&q=80",
+          "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&q=80"
+        ],
+        showCount: 6
+      }
+    ];
+
+    // Fisher-Yates shuffle
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function renderAlbums() {
+      const container = document.getElementById('albums');
+      container.innerHTML = albums.map(album => {
+        const selected = shuffle(album.photos).slice(0, album.showCount);
+        return `
+          <div class="album-section">
+            <h2>${album.title}</h2>
+            <a class="album-link" href="${album.link}" target="_blank" rel="noopener">
+              View Full Album &rarr;
+            </a>
+            <p class="album-meta">${album.photos.length} photos &middot; showing ${selected.length} at random</p>
+            <div class="photo-grid">
+              ${selected.map(src => `<img src="${src}" alt="${album.title} photo" loading="lazy" onclick="openLightbox(this.src)">`).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function shuffleAll() {
+      renderAlbums();
+      window.scrollTo({ top: document.querySelector('#albums').offsetTop - 80, behavior: 'smooth' });
+    }
+
+    // Lightbox
+    function openLightbox(src) {
+      const fullSrc = src.replace('w=600', 'w=1400');
+      document.getElementById('lightbox-img').src = fullSrc;
+      document.getElementById('lightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    // Initial render
+    renderAlbums();
+  </script>
+</body>
+</html>
