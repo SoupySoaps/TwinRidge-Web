@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TwinRidge — Creative Studio</title>
   <meta name="description" content="TwinRidge is an independent creative studio specializing in photography, videography, and game design.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <style>
     .hero {
@@ -22,9 +23,9 @@
       content: "";
       position: absolute;
       left: 0; right: 0; bottom: -1px;
-      height: 60px;
+      height: 80px;
       background: var(--paper);
-      clip-path: polygon(0 100%, 100% 100%, 100% 40%, 50% 0%, 0 40%);
+      clip-path: var(--ridge);
     }
     .hero-inner {
       max-width: 720px;
@@ -71,6 +72,7 @@
 
     /* What We Do */
     .services {
+      width: 100%;
       max-width: 960px;
       margin: 0 auto;
       padding: 60px 24px 80px;
@@ -99,10 +101,41 @@
       box-shadow: 0 8px 30px var(--shadow);
       transform: translateY(-3px);
     }
+    a.service-card { display: block; color: inherit; text-decoration: none; }
     .service-icon {
-      font-size: 36px;
-      margin-bottom: 16px;
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 18px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(47, 125, 138, 0.1);
+      color: var(--river);
     }
+    .service-icon svg { width: 28px; height: 28px; }
+    .service-card .btn { font-size: 13px; padding: 7px 16px; }
+    .service-card:hover .btn-outline { background: var(--river); color: #fff; }
+
+    /* Follow along */
+    .follow {
+      background: #f3f7f8;
+      border-top: 1px solid var(--line);
+    }
+    .follow-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 56px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .follow h2 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+    .follow p { color: var(--ink-soft); max-width: 46ch; }
+    .follow .social-link { width: 48px; height: 48px; }
+    .follow .social-link svg { width: 22px; height: 22px; }
     .service-card h3 {
       font-size: 18px;
       font-weight: 600;
@@ -124,7 +157,7 @@
   <nav class="site-nav">
     <div class="nav-inner">
       <a href="index.html" class="nav-brand">
-        <span class="nav-mark">&#9650;</span>
+        <img src="images/logo.svg" alt="" class="brand-logo" width="32" height="32">
         TwinRidge
       </a>
       <button class="nav-toggle" aria-label="Menu">
@@ -142,7 +175,7 @@
 
   <section class="hero">
     <div class="hero-inner">
-      <p class="eyebrow">Creative Studio</p>
+      <p class="eyebrow">TwinRidge Media · Creative Studio</p>
       <h1>Stories told through every medium.</h1>
       <p class="sub">Photography, videography, and interactive experiences — crafted with care by a small, independent team.</p>
       <div class="hero-actions">
@@ -155,31 +188,59 @@
   <section class="services">
     <h2>What We Do</h2>
     <div class="services-grid">
-      <a href="photos.html" class="service-card" style="text-decoration:none;color:inherit;">
-        <div class="service-icon">📷</div>
+      <a href="photos.html" class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
         <h3>Photography</h3>
         <p>Capturing moments across landscapes, events, and creative shoots. Browse our albums.</p>
-        <span class="btn btn-outline" style="font-size:13px;padding:7px 16px;">View Photos</span>
+        <span class="btn btn-outline">View Photos</span>
       </a>
-      <a href="videos.html" class="service-card" style="text-decoration:none;color:inherit;">
-        <div class="service-icon">🎬</div>
+      <a href="videos.html" class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></div>
         <h3>Videography</h3>
         <p>From short films to project trailers — visual stories brought to life.</p>
-        <span class="btn btn-outline" style="font-size:13px;padding:7px 16px;">Watch Videos</span>
+        <span class="btn btn-outline">Watch Videos</span>
       </a>
-      <a href="gamedesign.html" class="service-card" style="text-decoration:none;color:inherit;">
-        <div class="service-icon">🎮</div>
+      <a href="gamedesign.html" class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v1a3.5 3.5 0 0 1-6.3 2.1L14 14h-4l-.7 1.1A3.5 3.5 0 0 1 3 13v-1a4 4 0 0 1 4-4z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="17.5" cy="13" r=".6" fill="currentColor"/></svg></div>
         <h3>Game Design</h3>
         <p>Building immersive worlds — from VR adrenaline to cozy town-building.</p>
-        <span class="btn btn-outline" style="font-size:13px;padding:7px 16px;">See Games</span>
+        <span class="btn btn-outline">See Games</span>
       </a>
+    </div>
+  </section>
+
+  <section class="follow">
+    <div class="follow-inner">
+      <div>
+        <h2>Follow along</h2>
+        <p>See new shoots, behind-the-scenes clips and project updates as they happen.</p>
+      </div>
+      <div class="social-links" data-socials></div>
     </div>
   </section>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>&copy; 2026 TwinRidge. All rights reserved.</span>
-      <span><a href="contact.html">Contact Us</a></span>
+      <div class="footer-brand">
+        <a href="index.html" class="nav-brand">
+          <img src="images/logo.svg" alt="" class="brand-logo" width="32" height="32">
+          TwinRidge
+        </a>
+        <p>Photography, video and game design from a small independent studio.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="photos.html">Photos</a>
+        <a href="videos.html">Videos</a>
+        <a href="gamedesign.html">Game Design</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="footer-social">
+        <span class="footer-label">Follow us</span>
+        <div class="social-links" data-socials></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> TwinRidge Media. All rights reserved.</span>
     </div>
   </footer>
 

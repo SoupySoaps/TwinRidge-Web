@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Photos — TwinRidge</title>
   <meta name="description" content="Browse photo albums from TwinRidge Creative Studio.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <style>
     /* Lightbox */
@@ -55,7 +56,7 @@
   <nav class="site-nav">
     <div class="nav-inner">
       <a href="index.html" class="nav-brand">
-        <span class="nav-mark">&#9650;</span>
+        <img src="images/logo.svg" alt="" class="brand-logo" width="32" height="32">
         TwinRidge
       </a>
       <button class="nav-toggle" aria-label="Menu">
@@ -92,8 +93,26 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>&copy; 2026 TwinRidge. All rights reserved.</span>
-      <span><a href="contact.html">Contact Us</a></span>
+      <div class="footer-brand">
+        <a href="index.html" class="nav-brand">
+          <img src="images/logo.svg" alt="" class="brand-logo" width="32" height="32">
+          TwinRidge
+        </a>
+        <p>Photography, video and game design from a small independent studio.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="photos.html">Photos</a>
+        <a href="videos.html">Videos</a>
+        <a href="gamedesign.html">Game Design</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="footer-social">
+        <span class="footer-label">Follow us</span>
+        <div class="social-links" data-socials></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> TwinRidge Media. All rights reserved.</span>
     </div>
   </footer>
 
