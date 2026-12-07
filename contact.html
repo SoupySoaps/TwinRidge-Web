@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact — TwinRidge</title>
   <meta name="description" content="Get in touch with TwinRidge Creative Studio.">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
   <style>
     .contact-alt {
@@ -32,6 +34,8 @@
     .form-success p {
       color: var(--ink-soft);
     }
+      .contact-social-label { margin-top: 18px; }
+    .contact-social { justify-content: center; margin-top: 10px; }
   </style>
 </head>
 <body>
@@ -39,7 +43,7 @@
   <nav class="site-nav">
     <div class="nav-inner">
       <a href="index.html" class="nav-brand">
-        <span class="nav-mark">&#9650;</span>
+        <img src="images/logo.png" alt="" class="brand-logo" width="40" height="40">
         TwinRidge
       </a>
       <button class="nav-toggle" aria-label="Menu">
@@ -110,6 +114,8 @@
       <div class="contact-alt">
         <p>Prefer email? Reach us directly at<br>
         <a href="mailto:twinridgestudio@gmail.com">twinridgestudio@gmail.com</a></p>
+        <p class="contact-social-label">Or find us on social</p>
+        <div class="social-links contact-social" data-socials></div>
       </div>
 
     </div>
@@ -117,8 +123,26 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>&copy; 2026 TwinRidge. All rights reserved.</span>
-      <span><a href="contact.html">Contact Us</a></span>
+      <div class="footer-brand">
+        <a href="index.html" class="nav-brand">
+          <img src="images/logo.png" alt="" class="brand-logo" width="40" height="40">
+          TwinRidge
+        </a>
+        <p>Photography, video and game design from a small independent studio.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="photos.html">Photos</a>
+        <a href="videos.html">Videos</a>
+        <a href="gamedesign.html">Game Design</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="footer-social">
+        <span class="footer-label">Follow us</span>
+        <div class="social-links" data-socials></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> TwinRidge Media. All rights reserved.</span>
     </div>
   </footer>
 
