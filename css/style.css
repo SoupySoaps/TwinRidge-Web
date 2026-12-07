@@ -5,13 +5,16 @@
   --ink: #14202b;
   --ink-soft: #3d4f5c;
   --muted: #6b7a85;
-  --river-deep: #143f49;
-  --river: #2f7d8a;
-  --river-mist: #6fb3bd;
-  --river-glow: #a3d5dc;
+  /* Colours taken from the TwinRidge logo */
+  --river-deep: #173a4f;
+  --river: #2f7fa6;
+  --river-mist: #7cc0de;
+  --river-glow: #b9dcec;
+  --gold: #dba521;
+  --terracotta: #bb836a;
   --line: #dfe6ea;
   --card-bg: #ffffff;
-  --shadow: rgba(20, 63, 73, 0.08);
+  --shadow: rgba(23, 58, 79, 0.08);
   --radius: 10px;
   --nav-height: 64px;
   /* Twin-peak divider used under the blue page banners */
@@ -65,9 +68,8 @@ a:hover { color: var(--river-deep); }
 }
 .nav-brand:hover { color: var(--river); }
 .brand-logo {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -87,7 +89,7 @@ a:hover { color: var(--river-deep); }
 }
 .nav-links a:hover,
 .nav-links a.active {
-  background: rgba(47, 125, 138, 0.08);
+  background: rgba(47, 127, 166, 0.08);
   color: var(--river);
 }
 
@@ -132,8 +134,8 @@ a:hover { color: var(--river-deep); }
 /* ---- Page Hero ---- */
 .page-hero {
   background:
-    radial-gradient(120% 90% at 25% 0%, rgba(111,179,189,0.30), transparent 60%),
-    linear-gradient(170deg, var(--river-deep) 0%, var(--river) 75%, #2a6f7b 100%);
+    radial-gradient(120% 90% at 25% 0%, rgba(124,192,222,0.30), transparent 60%),
+    linear-gradient(170deg, var(--river-deep) 0%, var(--river) 75%, #2a7299 100%);
   color: #fff;
   padding: 70px 24px 80px;
   text-align: center;
@@ -214,7 +216,7 @@ a:hover { color: var(--river-deep); }
   letter-spacing: 0.06em;
   padding: 4px 10px;
   border-radius: 4px;
-  background: rgba(47, 125, 138, 0.1);
+  background: rgba(47, 127, 166, 0.1);
   color: var(--river);
 }
 
@@ -283,7 +285,7 @@ a:hover { color: var(--river-deep); }
   margin-bottom: 30px;
   padding: 8px 18px;
   border-radius: 7px;
-  background: rgba(47,125,138,0.08);
+  background: rgba(47,127,166,0.08);
   color: var(--river);
   font-weight: 600;
   font-size: 14px;
@@ -291,7 +293,7 @@ a:hover { color: var(--river-deep); }
   cursor: pointer;
   transition: background 0.2s;
 }
-.shuffle-btn:hover { background: rgba(47,125,138,0.16); }
+.shuffle-btn:hover { background: rgba(47,127,166,0.16); }
 
 /* ---- Video Grid ---- */
 .video-grid {
@@ -373,7 +375,7 @@ a:hover { color: var(--river-deep); }
 .form-group select:focus {
   outline: none;
   border-color: var(--river);
-  box-shadow: 0 0 0 3px rgba(47, 125, 138, 0.12);
+  box-shadow: 0 0 0 3px rgba(47, 127, 166, 0.12);
 }
 .form-group textarea { resize: vertical; min-height: 130px; }
 

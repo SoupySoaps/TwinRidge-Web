@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TwinRidge — Creative Studio</title>
   <meta name="description" content="TwinRidge is an independent creative studio specializing in photography, videography, and game design.">
-  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
   <style>
     .hero {
       position: relative;
       min-height: 85vh;
       background:
-        radial-gradient(120% 90% at 25% 0%, rgba(111,179,189,0.30), transparent 60%),
-        linear-gradient(170deg, var(--river-deep) 0%, var(--river) 75%, #2a6f7b 100%);
+        radial-gradient(120% 90% at 25% 0%, rgba(124,192,222,0.30), transparent 60%),
+        linear-gradient(170deg, var(--river-deep) 0%, var(--river) 75%, #2a7299 100%);
       color: #fff;
       display: flex;
       align-items: center;
@@ -34,11 +35,17 @@
       position: relative;
       z-index: 2;
     }
+    .hero-logo {
+      width: 104px;
+      height: 104px;
+      margin-bottom: 24px;
+      filter: drop-shadow(0 8px 20px rgba(0,0,0,0.25));
+    }
     .hero .eyebrow {
       font-size: 13px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--river-mist);
+      color: var(--gold);
       font-weight: 600;
       margin-bottom: 18px;
     }
@@ -110,7 +117,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(47, 125, 138, 0.1);
+      background: rgba(47, 127, 166, 0.1);
       color: var(--river);
     }
     .service-icon svg { width: 28px; height: 28px; }
@@ -157,7 +164,7 @@
   <nav class="site-nav">
     <div class="nav-inner">
       <a href="index.html" class="nav-brand">
-        <img src="images/logo.svg" alt="" class="brand-logo" width="32" height="32">
+        <img src="images/logo.png" alt="" class="brand-logo" width="40" height="40">
         TwinRidge
       </a>
       <button class="nav-toggle" aria-label="Menu">
@@ -175,6 +182,7 @@
 
   <section class="hero">
     <div class="hero-inner">
+      <img src="images/logo.png" alt="TwinRidge logo" class="hero-logo" width="104" height="104">
       <p class="eyebrow">TwinRidge Media · Creative Studio</p>
       <h1>Stories told through every medium.</h1>
       <p class="sub">Photography, videography, and interactive experiences — crafted with care by a small, independent team.</p>
@@ -223,7 +231,7 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <a href="index.html" class="nav-brand">
-          <img src="images/logo.svg" alt="" class="brand-logo" width="32" height="32">
+          <img src="images/logo.png" alt="" class="brand-logo" width="40" height="40">
           TwinRidge
         </a>
         <p>Photography, video and game design from a small independent studio.</p>
