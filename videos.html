@@ -122,157 +122,61 @@
   </footer>
 
   <script src="js/main.js"></script>
-  <script>
+  <script type="module">
     /*
-     * GOOGLE SHEETS SETUP
-     * 1. Create a Google Sheet with these columns (row 1 headers):
-     *      Title | Description | Tag | Embed | Link | Thumbnail
-     *
-     *    - Title:       Video title
-     *    - Description: Short description
-     *    - Tag:         Category (Trailer, BTS, Reel, Short Film, etc.)
-     *    - Embed:       YouTube/Vimeo embed URL (optional)
-     *                   YouTube: https://www.youtube.com/embed/VIDEO_ID
-     *                   Vimeo:   https://player.vimeo.com/video/VIDEO_ID
-     *    - Link:        Direct watch URL (used when no embed is provided)
-     *    - Thumbnail:   Image URL for custom thumbnail (optional)
-     *
-     * 2. File → Share → Publish to web
-     *    - Choose the sheet tab → CSV format → Publish
-     *    - Copy the URL and paste it below as SHEET_CSV_URL
-     *
-     * 3. That's it. Add/remove rows in the sheet and the site updates automatically.
+     * Videos are managed on the admin page (/admin): add, edit, reorder and delete there.
+     * Until the first video is saved on the admin page, this page reads the
+     * published Google Sheet set in js/video-utils.js.
      */
+    import { loadSheetVideos, toEmbedURL, ytThumbnail, escapeHTML, safeURL } from './js/video-utils.js';
 
-    // ⬇️ PASTE YOUR PUBLISHED GOOGLE SHEET CSV URL HERE ⬇️
-    const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQeU08atWsiNjSFHtponrpymmgGhrjqelk_q9eDgsHLlJj727jstyllBqrQICcokW6wOrWLtTVqr6Ql/pub?gid=273016419&single=true&output=csv';
+    const grid = document.getElementById('video-grid');
+    const loading = document.getElementById('video-loading');
 
-    // ── CSV parser (handles quoted fields with commas/newlines) ──
-    function parseCSV(text) {
-      const rows = [];
-      let row = []; let field = ''; let inQuotes = false;
-      for (let i = 0; i < text.length; i++) {
-        const c = text[i];
-        if (inQuotes) {
-          if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
-          else if (c === '"') { inQuotes = false; }
-          else { field += c; }
-        } else {
-          if (c === '"') { inQuotes = true; }
-          else if (c === ',') { row.push(field.trim()); field = ''; }
-          else if (c === '\n' || (c === '\r' && text[i + 1] === '\n')) {
-            row.push(field.trim()); field = '';
-            if (row.length > 1 || row[0] !== '') rows.push(row);
-            row = [];
-            if (c === '\r') i++;
-          } else { field += c; }
-        }
-      }
-      row.push(field.trim());
-      if (row.length > 1 || row[0] !== '') rows.push(row);
-      return rows;
-    }
-
-    // ── Convert YouTube watch URL to embed URL ──
-    function toEmbedURL(url) {
-      if (!url) return '';
-      // Already an embed URL
-      if (url.includes('/embed/')) return url;
-      // YouTube watch URL → embed
-      const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);
-      if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}`;
-      // Vimeo URL → embed
-      const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
-      if (vimeoMatch) return `https://player.vimeo.com/video/${vimeoMatch[1]}`;
-      return url;
-    }
-
-    // ── Extract YouTube thumbnail from embed/watch URL ──
-    function ytThumbnail(url) {
-      if (!url) return '';
-      const match = url.match(/(?:youtube\.com\/(?:embed\/|watch\?v=)|youtu\.be\/)([\w-]+)/);
-      return match ? `https://img.youtube.com/vi/${match[1]}/hqdefault.jpg` : '';
-    }
-
-    // ── Render ──
     function renderVideos(videos) {
-      const grid = document.getElementById('video-grid');
-      document.getElementById('video-loading').style.display = 'none';
-
+      loading.style.display = 'none';
       if (!videos.length) {
-        grid.innerHTML = '<div class="error-msg"><p>No videos yet. Add rows to the Google Sheet to get started.</p></div>';
+        grid.innerHTML = '<div class="error-msg"><p>No videos yet. Check back soon.</p></div>';
         return;
       }
-
       grid.innerHTML = videos.map(v => {
-        const embedUrl = toEmbedURL(v.embed || v.link);
-        const hasEmbed = embedUrl.includes('/embed/') || embedUrl.includes('player.vimeo');
-        const thumb = v.thumbnail || ytThumbnail(v.embed || v.link);
-
+        const embedUrl = toEmbedURL(v.url);
+        const thumb = v.thumbnail || ytThumbnail(v.url);
+        const link = escapeHTML(safeURL(v.url));
         let media;
-        if (hasEmbed) {
-          media = `<div class="video-embed"><iframe src="${embedUrl}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+        if (embedUrl) {
+          media = `<div class="video-embed"><iframe src="${escapeHTML(embedUrl)}" title="${escapeHTML(v.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
         } else if (thumb) {
-          media = `<a href="${v.link}" target="_blank" rel="noopener" style="text-decoration:none"><div class="video-embed"><img src="${thumb}" alt="${v.title}" style="width:100%;height:100%;object-fit:cover;"></div></a>`;
+          media = `<a href="${link}" target="_blank" rel="noopener" style="text-decoration:none"><div class="video-embed"><img src="${escapeHTML(safeURL(thumb))}" alt="${escapeHTML(v.title)}" style="width:100%;height:100%;object-fit:cover;"></div></a>`;
         } else {
-          media = `<a href="${v.link}" target="_blank" rel="noopener" style="text-decoration:none"><div class="video-embed"><div class="video-placeholder"><span class="play-icon">&#9654;</span><span>Click to watch</span></div></div></a>`;
+          media = `<a href="${link}" target="_blank" rel="noopener" style="text-decoration:none"><div class="video-embed"><div class="video-placeholder"><span class="play-icon">&#9654;</span><span>Click to watch</span></div></div></a>`;
         }
-
         return `
           <div class="video-card">
             ${media}
             <div class="video-info">
-              ${v.tag ? `<span class="card-tag" style="margin-bottom:8px">${v.tag}</span>` : ''}
-              <h3>${v.title}</h3>
-              <p>${v.desc}</p>
+              ${v.tag ? `<span class="card-tag" style="margin-bottom:8px">${escapeHTML(v.tag)}</span>` : ''}
+              <h3>${escapeHTML(v.title)}</h3>
+              <p>${escapeHTML(v.description)}</p>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    // ── Fetch and parse ──
     async function loadVideos() {
-      if (!SHEET_CSV_URL) {
-        // No sheet connected yet — show placeholder cards
-        renderVideos([
-          { title: 'Extreme Kayak VR — Teaser', desc: 'First look at our VR kayaking experience.', tag: 'Trailer', embed: '', link: '#', thumbnail: '' },
-          { title: 'Studio Reel 2026', desc: 'A compilation of our recent creative work.', tag: 'Reel', embed: '', link: '#', thumbnail: '' },
-          { title: 'Behind the Scenes — Game Dev', desc: 'A look at how we build worlds from scratch.', tag: 'BTS', embed: '', link: '#', thumbnail: '' }
-        ]);
-        return;
-      }
-
       try {
-        const res = await fetch(SHEET_CSV_URL);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const text = await res.text();
-        const rows = parseCSV(text);
-        if (rows.length < 2) { renderVideos([]); return; }
-
-        // Map header names to indices (flexible column order)
-        const headers = rows[0].map(h => h.toLowerCase().trim());
-        const col = name => headers.indexOf(name);
-        const iTitle = col('title'), iDesc = col('description'), iTag = col('tag');
-        const iEmbed = col('embed'), iLink = col('link'), iThumb = col('thumbnail');
-
-        const videos = rows.slice(1)
-          .filter(r => r[iTitle])  // skip empty rows
-          .map(r => ({
-            title:     r[iTitle] || '',
-            desc:      iDesc >= 0 ? r[iDesc] || '' : '',
-            tag:       iTag >= 0 ? r[iTag] || '' : '',
-            embed:     iEmbed >= 0 ? r[iEmbed] || '' : '',
-            link:      iLink >= 0 ? r[iLink] || '#' : '#',
-            thumbnail: iThumb >= 0 ? r[iThumb] || '' : ''
-          }));
-
-        renderVideos(videos);
+        let videos = null;
+        try {
+          const res = await fetch('/api/videos');
+          const data = res.ok ? await res.json() : null;
+          if (data && data.source === 'admin') videos = data.videos;
+        } catch { /* admin storage not reachable: use the sheet */ }
+        renderVideos(videos || await loadSheetVideos());
       } catch (err) {
         console.error('Failed to load videos:', err);
-        document.getElementById('video-loading').style.display = 'none';
-        document.getElementById('video-grid').innerHTML =
-          '<div class="error-msg"><p>Couldn\'t load videos right now. Try refreshing, or <a href="mailto:twinridgestudio@gmail.com">let us know</a>.</p></div>';
+        loading.style.display = 'none';
+        grid.innerHTML = '<div class="error-msg"><p>Couldn\'t load videos right now. Try refreshing, or <a href="mailto:twinridgestudio@gmail.com">let us know</a>.</p></div>';
       }
     }
 
