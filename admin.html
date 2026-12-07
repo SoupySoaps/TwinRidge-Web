@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Video admin — TwinRidge</title>
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .admin-nav { display: flex; gap: 18px; font-size: 15px; font-weight: 500; }
+    .admin-nav a { color: var(--ink-soft); }
+    .admin-nav a { white-space: nowrap; }
+    .admin-nav a:hover { color: var(--river); }
+    .page-hero { padding: 44px 24px 60px; }
+    .page-hero h1 { font-size: 30px; }
+    .admin-wrap { max-width: 820px; margin: 0 auto; }
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .panel h2 { font-size: 18px; margin-bottom: 16px; }
+    .login { max-width: 380px; margin: 0 auto; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+    .form-group textarea { min-height: 80px; }
+    .hint { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .form-actions { display: flex; gap: 10px; align-items: center; }
+    .form-error { color: #b3261e; font-size: 14px; margin-bottom: 12px; }
+    .form-error:empty { display: none; }
+
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tabs { display: flex; gap: 4px; background: rgba(47,127,166,0.08); padding: 4px; border-radius: 8px; }
+    .tab {
+      border: none; background: transparent; padding: 7px 14px; border-radius: 6px;
+      font: inherit; font-size: 14px; font-weight: 600; color: var(--ink-soft); cursor: pointer;
+    }
+    .tab[aria-selected="true"] { background: var(--card-bg); color: var(--river-deep); box-shadow: 0 1px 3px var(--shadow); }
+
+    .notice {
+      background: rgba(219,165,33,0.12);
+      border: 1px solid rgba(219,165,33,0.45);
+      border-radius: var(--radius);
+      padding: 14px 18px; margin-bottom: 20px; font-size: 14px;
+      display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    }
+
+    .vlist { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .vrow {
+      display: grid; grid-template-columns: 120px 1fr auto; gap: 16px; align-items: center;
+      background: var(--card-bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px;
+    }
+    .vthumb {
+      width: 120px; aspect-ratio: 16/9; border-radius: 6px; object-fit: cover;
+      background: linear-gradient(135deg, var(--river-deep), var(--river));
+      display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.75); font-size: 20px;
+    }
+    .vmeta { min-width: 0; }
+    .vmeta h3 { font-size: 15px; font-weight: 600; line-height: 1.35; }
+    .vmeta p { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .vmeta .card-tag { font-size: 11px; padding: 2px 8px; margin-right: 6px; vertical-align: 1px; }
+    .vactions { display: flex; gap: 6px; align-items: center; }
+    .icon-btn {
+      border: 1px solid var(--line); background: var(--card-bg); color: var(--ink-soft);
+      border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .icon-btn:hover:not(:disabled) { border-color: var(--river); color: var(--river); }
+    .icon-btn:disabled { opacity: 0.35; cursor: default; }
+    .icon-btn.danger:hover:not(:disabled) { border-color: #b3261e; color: #b3261e; }
+    .empty { text-align: center; color: var(--muted); padding: 40px 20px; font-size: 15px; }
+    .btn-small { padding: 7px 14px; font-size: 14px; }
+    .btn[disabled] { opacity: 0.6; cursor: default; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+      background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 8px; font-size: 14px;
+      display: flex; gap: 14px; align-items: center; box-shadow: 0 8px 30px rgba(0,0,0,0.2); z-index: 200;
+    }
+    .toast button { background: none; border: none; color: var(--river-mist); font: inherit; font-weight: 700; cursor: pointer; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 640px) {
+      .wide-only { display: none; }
+      .admin-nav { gap: 14px; font-size: 14px; }
+      .form-row { grid-template-columns: 1fr; }
+      .vrow { grid-template-columns: 88px 1fr; }
+      .vthumb { width: 88px; }
+      .vactions { grid-column: 1 / -1; justify-content: flex-end; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <img src="images/logo.png" alt="" class="brand-logo" width="40" height="40">
+        TwinRidge
+      </a>
+      <div class="admin-nav">
+        <a href="videos.html" target="_blank" rel="noopener">View <span class="wide-only">Videos </span>page</a>
+        <a href="#" id="sign-out" hidden>Sign out</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <h1>Video admin</h1>
+    <p>Add, edit, reorder and delete the videos on the Videos page.</p>
+  </section>
+
+  <main class="content">
+    <div class="admin-wrap">
+
+      <!-- Sign in -->
+      <form class="panel login" id="login" hidden>
+        <h2>Sign in</h2>
+        <div class="form-error" id="login-error"></div>
+        <div class="form-group">
+          <label for="password">Admin password</label>
+          <input type="password" id="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-primary" type="submit">Sign in</button>
+      </form>
+
+      <div id="setup-error" class="panel" hidden></div>
+
+      <!-- Signed in -->
+      <div id="app" hidden>
+        <div class="notice" id="import-notice" hidden>
+          <span>The Videos page still shows your Google Sheet. Import those videos to manage them here.
+            Once anything is saved here, the page stops reading the sheet.</span>
+          <button class="btn btn-primary btn-small" id="import-btn">Import from Google Sheet</button>
+        </div>
+
+        <form class="panel" id="editor" hidden>
+          <h2 id="editor-title">Add a video</h2>
+          <div class="form-error" id="editor-error"></div>
+          <div class="form-group">
+            <label for="f-title">Title</label>
+            <input id="f-title" name="title" required maxlength="200">
+          </div>
+          <div class="form-group">
+            <label for="f-url">Video link</label>
+            <input id="f-url" name="url" type="url" required placeholder="https://www.youtube.com/watch?v=…">
+            <div class="hint">Paste a YouTube or Vimeo link and it plays on the page. Any other link opens in a new tab.</div>
+          </div>
+          <div class="form-group">
+            <label for="f-description">Description</label>
+            <textarea id="f-description" name="description" maxlength="2000"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-tag">Tag</label>
+              <input id="f-tag" name="tag" maxlength="60" placeholder="Trailer, BTS, Reel…" list="tag-options">
+              <datalist id="tag-options"></datalist>
+            </div>
+            <div class="form-group">
+              <label for="f-thumbnail">Thumbnail link (optional)</label>
+              <input id="f-thumbnail" name="thumbnail" type="url" placeholder="https://…">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="editor-save">Add video</button>
+            <button class="btn btn-outline" type="button" id="editor-cancel">Cancel</button>
+          </div>
+        </form>
+
+        <div class="toolbar">
+          <div class="tabs" role="tablist">
+            <button class="tab" role="tab" data-view="live" aria-selected="true">Videos (<span id="count-live">0</span>)</button>
+            <button class="tab" role="tab" data-view="trash" aria-selected="false">Trash (<span id="count-trash">0</span>)</button>
+          </div>
+          <button class="btn btn-primary btn-small" id="add-btn">+ Add video</button>
+        </div>
+
+        <p class="hint" id="trash-hint" hidden style="margin:-4px 0 14px"></p>
+        <ul class="vlist" id="list"></ul>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" hidden><span id="toast-text"></span><button id="toast-undo" hidden>Undo</button></div>
+
+  <script type="module">
+    import { ytThumbnail, escapeHTML, safeURL } from './js/video-utils.js';
+
+    const $ = id => document.getElementById(id);
+    let videos = [];
+    let trashDays = 14;
+    let view = 'live';
+    let editingId = null;
+
+    async function api(path, options = {}) {
+      const res = await fetch('/api/admin' + path, {
+        ...options,
+        headers: { 'Content-Type': 'application/json' },
+        body: options.method && options.method !== 'GET' ? JSON.stringify(options.body || {}) : undefined,
+        credentials: 'same-origin',
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401) { showLogin(); throw new Error(data.error || 'Please sign in.'); }
+      if (!res.ok) throw new Error(data.error || `Something went wrong (HTTP ${res.status}).`);
+      return data;
+    }
+
+    function showLogin() {
+      $('app').hidden = true; $('sign-out').hidden = true; $('login').hidden = false;
+      $('password').focus();
+    }
+
+    async function load() {
+      try {
+        const res = await fetch('/api/admin/videos', { credentials: 'same-origin' });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 401) return showLogin();
+        if (!res.ok) {
+          $('setup-error').textContent = data.error || `The admin service isn't responding (HTTP ${res.status}).`;
+          $('setup-error').hidden = false; $('login').hidden = true;
+          return;
+        }
+        videos = data.videos; trashDays = data.trashDays;
+        $('import-notice').hidden = data.initialized;
+        $('login').hidden = true; $('app').hidden = false; $('sign-out').hidden = false;
+        render();
+      } catch (err) {
+        $('setup-error').textContent = "The admin service isn't reachable. " + err.message;
+        $('setup-error').hidden = false;
+      }
+    }
+
+    function fmtDate(iso) {
+      return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function render() {
+      const live = videos.filter(v => !v.deletedAt);
+      const trash = videos.filter(v => v.deletedAt).sort((a, b) => b.deletedAt.localeCompare(a.deletedAt));
+      $('count-live').textContent = live.length;
+      $('count-trash').textContent = trash.length;
+      document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.view === view)));
+      $('trash-hint').hidden = view !== 'trash';
+      $('trash-hint').textContent = `Deleted videos stay here for ${trashDays} days, then they are removed for good.`;
+      $('add-btn').hidden = view !== 'live';
+      $('tag-options').innerHTML = [...new Set(videos.map(v => v.tag).filter(Boolean))]
+        .map(t => `<option value="${escapeHTML(t)}">`).join('');
+
+      const items = view === 'live' ? live : trash;
+      if (!items.length) {
+        $('list').innerHTML = `<li class="empty">${view === 'live' ? 'No videos yet. Click “Add video” to add the first one.' : 'The trash is empty.'}</li>`;
+        return;
+      }
+      $('list').innerHTML = items.map((v, i) => {
+        const thumb = v.thumbnail || ytThumbnail(v.url);
+        const img = thumb
+          ? `<img class="vthumb" src="${escapeHTML(safeURL(thumb))}" alt="" loading="lazy">`
+          : `<div class="vthumb">&#9654;</div>`;
+        const sub = view === 'live'
+          ? escapeHTML(v.description || v.url)
+          : `Deleted ${fmtDate(v.deletedAt)} · removed for good on ${fmtDate(v.purgeAt)}`;
+        const actions = view === 'live'
+          ? `<button class="icon-btn" data-act="up" title="Move up" aria-label="Move up" ${i === 0 ? 'disabled' : ''}>&uarr;</button>
+             <button class="icon-btn" data-act="down" title="Move down" aria-label="Move down" ${i === items.length - 1 ? 'disabled' : ''}>&darr;</button>
+             <button class="icon-btn" data-act="edit">Edit</button>
+             <button class="icon-btn danger" data-act="delete">Delete</button>`
+          : `<button class="icon-btn" data-act="restore">Restore</button>
+             <button class="icon-btn danger" data-act="forever">Delete forever</button>`;
+        return `<li class="vrow" data-id="${escapeHTML(v.id)}">
+            <a href="${escapeHTML(safeURL(v.url))}" target="_blank" rel="noopener">${img}</a>
+            <div class="vmeta">
+              <h3>${v.tag ? `<span class="card-tag">${escapeHTML(v.tag)}</span>` : ''}${escapeHTML(v.title)}</h3>
+              <p>${sub}</p>
+            </div>
+            <div class="vactions">${actions}</div>
+          </li>`;
+      }).join('');
+    }
+
+    let toastTimer;
+    function toast(text, undo) {
+      $('toast-text').textContent = text;
+      $('toast-undo').hidden = !undo;
+      $('toast-undo').onclick = undo ? () => { $('toast').hidden = true; undo(); } : null;
+      $('toast').hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { $('toast').hidden = true; }, 6000);
+    }
+
+    function openEditor(v) {
+      editingId = v ? v.id : null;
+      $('editor-title').textContent = v ? 'Edit video' : 'Add a video';
+      $('editor-save').textContent = v ? 'Save changes' : 'Add video';
+      $('editor-error').textContent = '';
+      for (const f of ['title', 'url', 'description', 'tag', 'thumbnail']) $('f-' + f).value = v ? v[f] || '' : '';
+      $('editor').hidden = false;
+      $('editor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      $('f-title').focus({ preventScroll: true });
+    }
+
+    async function run(action, okMessage, undo) {
+      try { await action(); await load(); if (okMessage) toast(okMessage, undo); }
+      catch (err) { toast(err.message); }
+    }
+
+    // ── Events ──
+    $('login').addEventListener('submit', async e => {
+      e.preventDefault();
+      $('login-error').textContent = '';
+      const btn = e.submitter; btn.disabled = true;
+      try {
+        await api('/login', { method: 'POST', body: { password: $('password').value } });
+        $('password').value = '';
+        await load();
+      } catch (err) { $('login-error').textContent = err.message; }
+      btn.disabled = false;
+    });
+
+    $('sign-out').addEventListener('click', async e => {
+      e.preventDefault();
+      await fetch('/api/admin/login', { method: 'DELETE', credentials: 'same-origin' });
+      showLogin();
+    });
+
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { view = t.dataset.view; render(); }));
+    $('add-btn').addEventListener('click', () => openEditor(null));
+    $('editor-cancel').addEventListener('click', () => { $('editor').hidden = true; });
+
+    $('editor').addEventListener('submit', async e => {
+      e.preventDefault();
+      const body = Object.fromEntries(['title', 'url', 'description', 'tag', 'thumbnail'].map(f => [f, $('f-' + f).value]));
+      const btn = $('editor-save'); btn.disabled = true;
+      try {
+        if (editingId) await api('/videos/' + encodeURIComponent(editingId), { method: 'PUT', body });
+        else await api('/videos', { method: 'POST', body });
+        $('editor').hidden = true;
+        view = 'live';
+        await load();
+        toast(editingId ? 'Changes saved.' : 'Video added.');
+      } catch (err) { $('editor-error').textContent = err.message; }
+      btn.disabled = false;
+    });
+
+    $('import-btn').addEventListener('click', async e => {
+      e.target.disabled = true;
+      try {
+        const { added, skipped } = await api('/import', { method: 'POST', body: {} });
+        await load();
+        toast(`Imported ${added} video${added === 1 ? '' : 's'} from the Google Sheet.` +
+          (skipped ? ` ${skipped} row${skipped === 1 ? ' was' : 's were'} skipped because ${skipped === 1 ? 'it has' : 'they have'} no video link.` : ''));
+      } catch (err) { toast(err.message); }
+      e.target.disabled = false;
+    });
+
+    $('list').addEventListener('click', async e => {
+      const btn = e.target.closest('button[data-act]');
+      if (!btn) return;
+      const id = btn.closest('.vrow').dataset.id;
+      const v = videos.find(x => x.id === id);
+      const path = '/videos/' + encodeURIComponent(id);
+      btn.disabled = true;
+      switch (btn.dataset.act) {
+        case 'edit': openEditor(v); btn.disabled = false; break;
+        case 'delete':
+          await run(() => api(path, { method: 'DELETE' }), `“${v.title}” moved to the trash.`,
+            () => run(() => api(path + '/restore', { method: 'POST', body: {} }), 'Video restored.'));
+          break;
+        case 'restore':
+          await run(() => api(path + '/restore', { method: 'POST', body: {} }), `“${v.title}” restored.`);
+          break;
+        case 'forever':
+          if (!confirm(`Delete “${v.title}” for good? This can't be undone.`)) { btn.disabled = false; break; }
+          await run(() => api(path + '?forever=1', { method: 'DELETE', body: {} }), 'Video deleted for good.');
+          break;
+        case 'up': case 'down': {
+          const live = videos.filter(x => !x.deletedAt).map(x => x.id);
+          const i = live.indexOf(id), j = btn.dataset.act === 'up' ? i - 1 : i + 1;
+          [live[i], live[j]] = [live[j], live[i]];
+          const order = [...live, ...videos.filter(x => x.deletedAt).map(x => x.id)];
+          await run(() => api('/videos', { method: 'PUT', body: { order } }));
+          break;
+        }
+      }
+    });
+
+    load();
+  </script>
+</body>
+</html>
